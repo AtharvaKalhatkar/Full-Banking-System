@@ -1,0 +1,160 @@
+.premium-card-page {
+    min-height: 100vh;
+    background: #f8f9fa; /* Lighter background for better contrast */
+    position: relative;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    /* FIX: This centers the card perfectly in the middle of the screen */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Background Blobs - Made softer and larger to fill the empty space */
+.bg-blob {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: linear-gradient(135deg, rgba(0, 78, 146, 0.1), rgba(0, 4, 40, 0.05));
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none; /* Important: Lets you click buttons through the blobs */
+}
+.blob-1 { top: -200px; left: -200px; }
+.blob-2 { bottom: -200px; right: -200px; }
+
+/* 3D Card Container */
+.flip-card {
+    width: 440px;
+    height: 270px;
+    perspective: 1500px;
+    cursor: pointer;
+    z-index: 10;
+    margin-bottom: 30px; /* Spacing between card and buttons */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy flip effect */
+    transform-style: preserve-3d;
+}
+
+.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front & Back Common Styles */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari support */
+    backface-visibility: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Premium shadow */
+    overflow: hidden;
+}
+
+/* --- FRONT STYLING --- */
+.flip-card-front {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: white;
+}
+
+.glass-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255,255,255,0.3) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.1) 100%);
+    pointer-events: none;
+}
+
+.bank-brand-premium { 
+    font-size: 1.1rem; 
+    font-weight: 800; 
+    letter-spacing: 1.5px; 
+    text-transform: uppercase; 
+}
+
+.gold-chip {
+    width: 50px;
+    height: 40px;
+    background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.card-number-display {
+    font-size: 1.7rem;
+    letter-spacing: 4px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-shadow: 0 2px 2px rgba(0,0,0,0.5);
+}
+
+/* --- BACK STYLING (FIXED) --- */
+.flip-card-back {
+    background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+    color: white; /* FIX: Makes text visible on the dark background */
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+}
+
+.mag-strip {
+    background: #000;
+    height: 50px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.cvv-bar {
+    background: white;
+    color: #333;
+    height: 40px;
+    width: 85%;
+    margin: 20px auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 15px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.card-terms {
+    padding: 0 25px;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Frozen State */
+.frozen-card {
+    filter: grayscale(1) contrast(0.9) brightness(0.9);
+    cursor: not-allowed;
+}
+
+.frozen-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    color: rgba(220, 53, 69, 0.7);
+    border: 4px solid rgba(220, 53, 69, 0.7);
+    font-size: 2.5rem;
+    font-weight: 900;
+    padding: 5px 20px;
+    border-radius: 12px;
+    z-index: 20;
+    pointer-events: none;
+    letter-spacing: 3px;
+}
